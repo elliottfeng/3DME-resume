@@ -67,8 +67,38 @@ export const WORKS: Record<'zh' | 'en', WorksLang> = {
     countLabel: (n) => `${n} 件作品`,
     sections: [
       {
-        id: 'projects',
+        id: 'skills',
         no: '01',
+        title: '技能与兴趣',
+        tagline: 'Azure · SCM · ERP · REST API',
+        plain: true,
+        groups: [
+          {
+            heading: '专业技能',
+            items: [
+              '英语：流利的口语与书面沟通，能与国际客户及跨国团队有效合作',
+              '数据分析：熟练使用 Excel、SQL 进行业务分析与决策支持',
+              '技术支持：Azure 云、SCM（供应链管理）、ERP（企业资源计划）、REST API',
+            ],
+          },
+          {
+            heading: '兴趣与探索',
+            items: [
+              '健身：注重身心健康，保持稳定的工作状态',
+              'AIGC 创作：Prompt 工程、Stable Diffusion、ComfyUI 工作流',
+              'AI 应用：用 ChatGPT / Claude 辅助写作、数据分析与办公自动化',
+              'AI 图像与视频：LoRA 微调、生成式图像/视频、数字人与配音',
+              'AIGC 落地：把 AI 融入内容生产、客服与业务流程',
+              '建站：WordPress 独立站、PHP 论坛、Discord 论坛',
+              '学习中：Python、Git、大模型训练、RAG、AI Agent、FastAPI',
+            ],
+          },
+        ],
+        footer: '11 年工作经验 · 上海 · 开放新机会',
+      },
+      {
+        id: 'projects',
+        no: '02',
         title: '项目',
         tagline: 'Python · Streamlit · AIGC',
         items: [
@@ -88,73 +118,6 @@ export const WORKS: Record<'zh' | 'en', WorksLang> = {
         ],
         footer: '在线体验：copy-me.streamlit.app',
       },
-      {
-        id: 'aigc',
-        no: '02',
-        title: 'AIGC 实验',
-        tagline: 'Prompt · Stable Diffusion · ComfyUI',
-        items: [
-          {
-            name: 'Prompt 与图像生成',
-            meta: '探索 / 工作流',
-            tags: ['Prompt', 'Stable Diffusion'],
-            slug: 'prompt-workflow',
-          },
-          {
-            name: 'ComfyUI 工作流',
-            meta: '节点式生成流程',
-            tags: ['ComfyUI', 'Stable Diffusion'],
-            slug: 'comfyui-workflow',
-          },
-        ],
-      },
-      {
-        id: 'web',
-        no: '03',
-        title: '独立站',
-        tagline: 'WordPress · PHP · Discord',
-        items: [
-          {
-            name: 'WordPress 站点搭建与维护',
-            meta: '独立站点',
-            tags: ['WordPress', 'PHP'],
-            slug: 'wordpress-site',
-          },
-          {
-            name: 'Discord 社区工具',
-            meta: '社区 / 自动化',
-            tags: ['Discord', 'Automation'],
-            slug: 'discord-tools',
-          },
-        ],
-      },
-      {
-        id: 'skills',
-        no: '04',
-        title: '技能与兴趣',
-        tagline: 'English · Excel / SQL · AIGC',
-        plain: true,
-        groups: [
-          {
-            heading: '专业技能',
-            items: [
-              '英语：流利的口语与书面沟通，能与国际客户及跨国团队有效合作',
-              '数据分析：熟练使用 Excel、SQL 进行业务分析与决策支持',
-              '技术支持：Azure 云支持、o9 / IF / FRS 系统实施与运营',
-            ],
-          },
-          {
-            heading: '兴趣与探索',
-            items: [
-              '健身：注重身心健康，保持稳定的工作状态',
-              'AIGC：Prompt、Stable Diffusion、ComfyUI',
-              '建站：WordPress 独立站、PHP 论坛、Discord 论坛',
-              '学习中：Python、Git、大模型训练、RAG、数据打标',
-            ],
-          },
-        ],
-        footer: '11 年工作经验 · 上海 · 开放新机会',
-      },
     ],
   },
   en: {
@@ -170,8 +133,38 @@ export const WORKS: Record<'zh' | 'en', WorksLang> = {
     countLabel: (n) => `${n} works`,
     sections: [
       {
-        id: 'projects',
+        id: 'skills',
         no: '01',
+        title: 'Skills & Interests',
+        tagline: 'Azure · SCM · ERP · REST API',
+        plain: true,
+        groups: [
+          {
+            heading: 'Professional skills',
+            items: [
+              'English: fluent verbal and written communication with global clients and cross-functional teams',
+              'Data analysis: Excel and SQL for business analysis and decision support',
+              'Technical support: Azure Cloud, SCM (Supply Chain Management), ERP (Enterprise Resource Planning), REST API',
+            ],
+          },
+          {
+            heading: 'Interests & exploration',
+            items: [
+              'Fitness and a healthy lifestyle',
+              'AIGC creation: prompt engineering, Stable Diffusion, ComfyUI workflows',
+              'AI applications: ChatGPT / Claude for writing, data analysis, and office automation',
+              'AI image & video: LoRA fine-tuning, generative image/video, digital humans and voice-over',
+              'AIGC in practice: bringing AI into content production, customer service, and business processes',
+              'Web building: WordPress, PHP forums, Discord communities',
+              'Currently learning: Python, Git, LLM training, RAG, AI Agent, FastAPI',
+            ],
+          },
+        ],
+        footer: '11 years of experience · Shanghai · Open to opportunities',
+      },
+      {
+        id: 'projects',
+        no: '02',
         title: 'Projects',
         tagline: 'Python · Streamlit · AIGC',
         items: [
@@ -190,73 +183,6 @@ export const WORKS: Record<'zh' | 'en', WorksLang> = {
           },
         ],
         footer: 'Live demo: copy-me.streamlit.app',
-      },
-      {
-        id: 'aigc',
-        no: '02',
-        title: 'AIGC Experiments',
-        tagline: 'Prompt · Stable Diffusion · ComfyUI',
-        items: [
-          {
-            name: 'Prompt & Image Generation',
-            meta: 'Exploration / workflow',
-            tags: ['Prompt', 'Stable Diffusion'],
-            slug: 'prompt-workflow',
-          },
-          {
-            name: 'ComfyUI Workflow',
-            meta: 'Node-based generation',
-            tags: ['ComfyUI', 'Stable Diffusion'],
-            slug: 'comfyui-workflow',
-          },
-        ],
-      },
-      {
-        id: 'web',
-        no: '03',
-        title: 'Independent Sites',
-        tagline: 'WordPress · PHP · Discord',
-        items: [
-          {
-            name: 'WordPress Site Building & Maintenance',
-            meta: 'Independent site',
-            tags: ['WordPress', 'PHP'],
-            slug: 'wordpress-site',
-          },
-          {
-            name: 'Discord Community Tools',
-            meta: 'Community / automation',
-            tags: ['Discord', 'Automation'],
-            slug: 'discord-tools',
-          },
-        ],
-      },
-      {
-        id: 'skills',
-        no: '04',
-        title: 'Skills & Interests',
-        tagline: 'English · Excel / SQL · AIGC',
-        plain: true,
-        groups: [
-          {
-            heading: 'Professional skills',
-            items: [
-              'English: fluent verbal and written communication with global clients and cross-functional teams',
-              'Data analysis: Excel and SQL for business analysis and decision support',
-              'Technical support: Azure cloud support; o9 / IF / FRS system implementation and operations',
-            ],
-          },
-          {
-            heading: 'Interests & exploration',
-            items: [
-              'Fitness and a healthy lifestyle',
-              'AIGC: Prompt, Stable Diffusion, ComfyUI',
-              'Web building: WordPress, PHP forums, Discord communities',
-              'Currently learning: Python, Git, LLM training, RAG, data labeling',
-            ],
-          },
-        ],
-        footer: '11 years of experience · Shanghai · Open to opportunities',
       },
     ],
   },

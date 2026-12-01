@@ -28,9 +28,9 @@ const COPY = {
     title: 'About Me',
     status: 'Technical Support / System Implementation / Data Analysis · Shanghai',
     paragraphs: [
-      "I'm Elliott Feng — 11 years of experience, 8+ years across technical support, system implementation, customer relations, and data analysis. I've delivered projects at Microsoft Azure, Didi, and retail supply-chain teams, and I keep exploring AIGC and web development.",
+      "I'm Elliott Feng — 11 years of professional experience, 8+ years of cross-border, cross-industry experience, focused on technical support, system implementation, customer relations, and data analysis. I've delivered projects at Microsoft Azure, DiDi Technology, and Uniqlo's parent company, and I keep exploring AIGC, cutting-edge technologies, and business logic.",
     ],
-    highlights: ['11 years', '8+ cross-functional', 'Team management', 'Data analysis', 'Fluent English', 'AIGC'],
+    highlights: ['11 years', '8+ cross-border/industry', 'Team management', 'Data analysis', 'Fluent English', 'AIGC'],
     links: [
       { label: 'Email', href: 'mailto:elliottfeng@mail.com' },
       { label: 'Copy Me ↗', href: 'https://copy-me.streamlit.app/' },
@@ -40,9 +40,9 @@ const COPY = {
     title: 'About Me',
     status: '技术支持 / 系统实施 / 数据分析 · 上海',
     paragraphs: [
-      '我是冯宇洋（Elliott Feng），11 年工作经验、8 年以上跨领域经历，专注技术支持、系统实施、客户关系与数据分析。曾在 Microsoft Azure、滴滴与零售供应链团队推动项目落地，也在持续探索 AIGC 与 Web 开发。',
+      '我是冯宇洋（Elliott Feng），11 年工作经验、8 年以上跨国跨行业经验，专注技术支持、系统实施、客户关系与数据分析。曾在 Microsoft Azure、嘀嘀科技、优衣库母公司推动项目落地，也在持续探索 AIGC 与各种前沿技术和商业逻辑。',
     ],
-    highlights: ['11 年工作经验', '8+ 年跨领域', '团队管理', '客户关系', '数据分析', '英语流利', 'AIGC'],
+    highlights: ['11 年工作经验', '8+ 年跨国跨行业', '团队管理', '客户关系', '数据分析', '英语流利', 'AIGC'],
     links: [
       { label: '邮箱', href: 'mailto:elliottfeng@mail.com' },
       { label: 'Copy Me ↗', href: 'https://copy-me.streamlit.app/' },
@@ -142,8 +142,8 @@ function Hero({
 }
 
 export default function App() {
-  // 默认中文；如需中英切换，可恢复 LangToggle 并补充英文内容。
-  const [lang] = useState<Lang>('zh')
+  // 默认中文，右上角按钮切换中/英。
+  const [lang, setLang] = useState<Lang>('zh')
   const reduceMotion = useReducedMotion()
   const webgl = useWebGLSupport()
   const { scrollY } = useScroll()
@@ -178,6 +178,16 @@ export default function App() {
 
       {/* 加载遮罩：模型全部加载完成前覆盖全屏，完成后淡出 */}
       {webgl !== false && <LoadingScreen />}
+
+      {/* 右上角中英切换 */}
+      <button
+        type="button"
+        className="lang-toggle"
+        onClick={() => setLang((prev) => (prev === 'zh' ? 'en' : 'zh'))}
+        aria-label={lang === 'zh' ? 'Switch to English' : '切换到中文'}
+      >
+        {lang === 'zh' ? 'EN' : '中'}
+      </button>
 
       {/* 固定的 3D 背景；WebGL 不可用时用静态渐变兜底 */}
       <div className="scene-bg" aria-hidden="true">
@@ -228,10 +238,14 @@ export default function App() {
         <span className="hero-mark br">+</span>
         <div className="hero-meta hm-tl">
           <span className="hm-name">冯宇洋 Elliott Feng</span>
-          <span>Technical Support · Operations · Data</span>
+          <span>
+            {lang === 'en'
+              ? 'Technical Support · Customer Operations · Data Analysis · AIGC'
+              : '技术支持 客户运营 数据分析 AIGC'}
+          </span>
         </div>
         <div className="hero-meta hm-tr">Portfolio — 2026</div>
-        <div className="hero-meta hm-bl">Azure · o9 · AIGC</div>
+        <div className="hero-meta hm-bl">Azure O365 SCM ERP</div>
         <div className="hero-meta hm-right">Based in Shanghai · China</div>
       </motion.div>
 

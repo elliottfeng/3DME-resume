@@ -61,6 +61,7 @@ body,
 }
 
 body {
+  font-weight: 500;
   overflow-x: hidden;
   /* 与 html 一致，双保险禁用橡皮筋回弹：滚到作品集最后一屏时不再被上移又弹回，紧贴底部 */
   overscroll-behavior: none;
@@ -113,11 +114,11 @@ canvas {
   width: min(680px, 52vw);
   z-index: 3;
   pointer-events: none;
-  background: rgba(10, 14, 22, 0.14);
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
-  -webkit-mask: linear-gradient(to right, transparent 0%, #000 46%);
-  mask: linear-gradient(to right, transparent 0%, #000 46%);
+  background: rgba(10, 14, 22, 0.34);
+  backdrop-filter: blur(18px) saturate(1.05);
+  -webkit-backdrop-filter: blur(18px) saturate(1.05);
+  -webkit-mask: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.62) 10%, #000 26%);
+  mask: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.62) 10%, #000 26%);
 }
 
 /* ---------- 首屏 ---------- */
@@ -140,11 +141,18 @@ canvas {
   font-size: 10px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #ffffff;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.9),
+    0 0 10px rgba(0, 0, 0, 0.55),
+    0 2px 16px rgba(0, 0, 0, 0.65);
   pointer-events: none;
 }
 
 .scroll-cue-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   animation: cueLabelPulse 2.4s ease-in-out infinite;
 }
 
@@ -249,16 +257,17 @@ canvas {
   letter-spacing: 0.26em;
   text-transform: uppercase;
   line-height: 1.6;
-  color: rgba(244, 241, 234, 0.72);
+  color: #ffffff;
   text-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.85),
-    0 2px 16px rgba(0, 0, 0, 0.62);
+    0 1px 2px rgba(0, 0, 0, 0.95),
+    0 0 8px rgba(0, 0, 0, 0.55),
+    0 2px 18px rgba(0, 0, 0, 0.7);
 }
 .hero-meta .hm-name {
   display: block;
   text-transform: none;
   letter-spacing: 0.12em;
-  color: rgba(244, 241, 234, 0.7);
+  color: #ffffff;
 }
 .hm-tl {
   top: calc(var(--m) + 16px);
@@ -306,7 +315,7 @@ canvas {
 
 .about-title {
   font-family: 'Mansalva', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', cursive, sans-serif;
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(30px, 7.2vw, 80px);
   line-height: 1;
   letter-spacing: 0.01em;
@@ -318,7 +327,7 @@ canvas {
   margin: 0.55em auto 0;
   max-width: min(700px, 88vw);
   font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', serif;
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(11px, 1.05vw, 17px);
   line-height: 1.35;
   color: var(--ink);
@@ -341,7 +350,7 @@ canvas {
 /* 中文正文：拉丁衬线字体不含汉字，切到系统中文字体并放大行距 */
 .about[lang='zh'] .about-body {
   font-family: 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(11px, 1vw, 15px);
   line-height: 1.75;
   letter-spacing: 0.02em;
@@ -408,28 +417,30 @@ canvas {
 /* ---------- 右上角中英切换 ---------- */
 .lang-toggle {
   position: fixed;
-  top: 16px;
-  right: 18px;
+  top: calc(clamp(16px, 2.4vh, 30px) + 52px);
+  right: calc(clamp(16px, 2.4vh, 30px) + 20px);
   z-index: 110;
-  min-width: 52px;
-  padding: 7px 16px;
+  min-width: 44px;
+  padding: 6px 14px;
   font-family: 'Helvetica Neue', 'Chiron GoRound TC', 'PingFang SC', system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  background: rgba(12, 16, 24, 0.78);
-  border: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(12, 16, 24, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
   cursor: pointer;
   backdrop-filter: blur(10px);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .lang-toggle:hover {
-  color: var(--ink);
-  background: rgba(20, 26, 38, 0.92);
-  border-color: rgba(244, 241, 234, 0.3);
+  color: #ffffff;
+  background: rgba(12, 16, 24, 0.78);
+  border-color: rgba(255, 255, 255, 0.6);
 }
 
 /* ---------- 履历时间轴 ---------- */
@@ -594,7 +605,7 @@ canvas {
 
 .tl-group-sub {
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--muted);
 }
@@ -657,7 +668,7 @@ canvas {
 
 .credit-label {
   font-size: 10px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.38em;
   text-transform: uppercase;
   color: var(--muted);
@@ -674,7 +685,7 @@ canvas {
 
 .credit-tools {
   font-size: 11px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.18em;
   color: var(--ink);
   /* 抵消尾随字距，保证整体视觉居中 */
@@ -1025,6 +1036,38 @@ canvas {
   flex: none;
 }
 
+/* 技能与兴趣：双栏排布，容纳更多条目且不超出卡片高度 */
+.wk-card-skills .wk-card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: clamp(24px, 3.2vw, 56px);
+  align-items: start;
+}
+/* 技能卡不需要封面占位，腾出高度给双栏清单 */
+.wk-card-skills .wk-card-cover {
+  display: none;
+}
+.wk-card-skills .wk-sub {
+  margin-top: 0;
+}
+.wk-card-skills .wk-sub-head {
+  margin-bottom: 8px;
+}
+.wk-card-skills .wk-plain-item {
+  padding: 9px 0 9px 18px;
+  line-height: 1.5;
+}
+.wk-card-skills .wk-foot {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 860px) {
+  .wk-card-skills .wk-card-body {
+    grid-template-columns: 1fr;
+    row-gap: clamp(18px, 3vh, 28px);
+  }
+}
+
 
 /* 画廊角标题 / 进度点 / 提示 */
 .wk-gallery-title {
@@ -1138,7 +1181,7 @@ canvas {
 
 .wk-line-name {
   font-size: clamp(13px, 1.35vw, 16px);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.35;
   letter-spacing: 0.01em;
   color: rgba(244, 241, 234, 0.9);
@@ -1162,7 +1205,7 @@ canvas {
 }
 .wk-line-num {
   font-size: clamp(11px, 1.15vw, 13px);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: #ffd9b3;
   white-space: nowrap;

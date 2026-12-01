@@ -20,8 +20,8 @@ const NODE_LINE = 0.3 // 节点"终点"参考线：条目顶部到达视口该�
 // 上下渐变背景球（包裹相机），两端颜色可调
 function GradientBackground() {
   // glb 相机视角很窄(~23°)，只看到渐变中间一条；陡度把可见窄带拉伸出完整过渡
-  const top = '#6f906f'
-  const bottom = '#dbd3b5'
+  const top = '#8a9aa5'
+  const bottom = '#e8e4da'
   const steep = 1.4
 
   const uniforms = useMemo(
@@ -137,16 +137,16 @@ function Man2({
     parallaxEase: 0.1,
     // 全局相机拉远倍率：Hero 保持完整开场（1.0），履历停靠点用半身取景（1.3）。
     pullback: 1.3,
-    heroPull: 1.0,
+    heroPull: 1.2,
     mobilePullback: 1.2,
     mobileTimelineShift: 0.12,
   }
 
   const eye = {
     enabled: true,
-    gain: 3,
+    gain: 2.2,
     maxYaw: 15,
-    maxPitch: 8,
+    maxPitch: 7,
     invertX: false,
     invertY: false,
     smooth: 0.44,
