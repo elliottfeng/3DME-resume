@@ -7,10 +7,13 @@ import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.j
 import Env from './Env'
 import { FOCUS_POINTS, FRAMES_PER_NODE } from '../data/focusPoints'
 
-// 中国大陆访问 GitHub Pages 较慢：生产构建把 70MB 模型切到 ghproxy（已确认支持 CORS/Range）。
-// 模型更新后，把这里的 commit SHA 换成包含新模型的提交。
+// 模型已用 Draco 压缩到约 8.4MB；Draco 解码器随站点一起部署，避免访问国外 CDN。
+useGLTF.setDecoderPath(`${import.meta.env.BASE_URL}draco/`)
+
+// 中国大陆访问 GitHub Pages 较慢：生产构建把模型切到 ghproxy。
+// 模型更新后，创建新的 tag（如 model-v3）并同步修改这里。
 const GH_PROXY_MODEL_URL =
-  'https://ghproxy.net/https://raw.githubusercontent.com/elliottfeng/3DME-resume/71d7f079e7c5ffaf93de4d9818baf1ee53f70c18/web/public/models/me.glb'
+  'https://ghproxy.net/https://raw.githubusercontent.com/elliottfeng/3DME-resume/model-v2/web/public/models/me.glb'
 
 // 本地开发仍使用 public/models/me.glb；也允许用 VITE_MODEL_URL 覆盖。
 const MODEL_URL =
