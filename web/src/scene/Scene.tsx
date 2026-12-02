@@ -7,18 +7,21 @@ import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.j
 import Env from './Env'
 import { FOCUS_POINTS, FRAMES_PER_NODE } from '../data/focusPoints'
 
-// 模型已用 Draco 压缩到约 8.4MB；Draco 解码器随站点一起部署，避免访问国外 CDN。
-useGLTF.setDecoderPath(`${import.meta.env.BASE_URL}draco/`)
+// 模型已用 Draco 压缩到约 8.4MB；国内实测 testingcf 节点完整下载约 8.4s，
+// 因此生产环境从 jsDelivr 加载模型和 Draco 解码器。更新模型时使用新的 tag。
+const CDN_BASE = 'https://testingcf.jsdelivr.net/gh/elliottfeng/3DME-resume@model-v2'
 
-// 中国大陆访问 GitHub Pages 较慢：生产构建把模型切到 ghproxy。
-// 模型更新后，创建新的 tag（如 model-v3）并同步修改这里。
-const GH_PROXY_MODEL_URL =
-  'https://ghproxy.net/https://raw.githubusercontent.com/elliottfeng/3DME-resume/model-v2/web/public/models/me.glb'
+const DRACO_PATH = import.meta.env.PROD
+  ? `${CDN_BASE}/web/public/draco/`
+  : `${import.meta.env.BASE_URL}draco/`
+useGLTF.setDecoderPath(DRACO_PATH)
 
 // 本地开发仍使用 public/models/me.glb；也允许用 VITE_MODEL_URL 覆盖。
 const MODEL_URL =
   import.meta.env.VITE_MODEL_URL ||
-  (import.meta.env.PROD ? GH_PROXY_MODEL_URL : `${import.meta.env.BASE_URL}models/me.glb`)
+  (import.meta.env.PROD
+    ? `${CDN_BASE}/web/public/models/me.glb`
+    : `${import.meta.env.BASE_URL}models/me.glb`)
 
 useGLTF.preload(MODEL_URL)
 
