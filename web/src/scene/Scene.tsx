@@ -7,7 +7,17 @@ import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.j
 import Env from './Env'
 import { FOCUS_POINTS, FRAMES_PER_NODE } from '../data/focusPoints'
 
-useGLTF.preload(`${import.meta.env.BASE_URL}models/me.glb`)
+// 中国大陆访问 GitHub Pages 较慢：生产构建把 70MB 模型切到 ghproxy（已确认支持 CORS/Range）。
+// 模型更新后，把这里的 commit SHA 换成包含新模型的提交。
+const GH_PROXY_MODEL_URL =
+  'https://ghproxy.net/https://raw.githubusercontent.com/elliottfeng/3DME-resume/71d7f079e7c5ffaf93de4d9818baf1ee53f70c18/web/public/models/me.glb'
+
+// 本地开发仍使用 public/models/me.glb；也允许用 VITE_MODEL_URL 覆盖。
+const MODEL_URL =
+  import.meta.env.VITE_MODEL_URL ||
+  (import.meta.env.PROD ? GH_PROXY_MODEL_URL : `${import.meta.env.BASE_URL}models/me.glb`)
+
+useGLTF.preload(MODEL_URL)
 
 // 聚焦锚点（glb 内 focus-* 空对象），顺序对应履历节点；名单是唯一真源，见 data/focusPoints.ts
 const POINTS = FOCUS_POINTS as readonly string[]
@@ -155,7 +165,7 @@ function Man2({
   }
 
   const get = useThree((s) => s.get)
-  const { scene, animations } = useGLTF(`${import.meta.env.BASE_URL}models/me.glb`)
+  const { scene, animations } = useGLTF(MODEL_URL)
 
   // 克隆模型；收集眼睛对象、聚焦锚点对象、glb 自带相机、各锚点景深开关
   const { model, visual, eyes, points, startPoint, glbCam, focusNode, dof } = useMemo(() => {
